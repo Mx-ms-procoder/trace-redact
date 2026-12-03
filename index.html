@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'" />
+    <meta name="description" content="Review and redact Playwright trace screenshots locally." />
+    <title>Trace Redact — Playwright trace editor</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Trace Redact</a>
+      <span class="privacy"><i aria-hidden="true"></i> Runs on your device</span>
+      <button id="open" class="button secondary">Open trace</button>
+      <input id="file" type="file" accept=".zip,application/zip" hidden />
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Review a Playwright trace</h1>
+        <p>Mask sensitive details before you share a recording.</p>
+      </div>
+      <div id="status" role="status" hidden></div>
+      <section id="empty" class="empty" aria-labelledby="drop-title">
+        <div class="empty-art" aria-hidden="true"><span></span><i></i><b></b></div>
+        <h2 id="drop-title">Drop your trace.zip here</h2>
+        <p>Review screenshots and mask sensitive text before sharing.</p>
+        <div class="button-row">
+          <button id="pick" class="button primary">Choose a ZIP</button>
+          <button id="demo" class="button secondary">Try the sample trace</button>
+        </div>
+      </section>
+      <section id="workspace" class="workspace" hidden aria-label="Trace editor">
+        <aside class="frame-panel">
+          <div class="panel-top"><h2>Frames</h2><span id="frame-count"></span></div>
+          <div id="frames" class="frame-list" aria-label="Trace frames"></div>
+        </aside>
+        <section class="review-panel" aria-label="Image preview">
+          <div class="panel-top">
+            <div class="current"><h2 id="frame-title">Screenshot</h2><span id="frame-time"></span><span id="frame-action"></span></div>
+            <div class="editor-tools">
+              <button id="compare" class="button secondary" aria-pressed="false" disabled>Show original</button>
+              <button id="undo" class="button secondary" disabled>Undo mask</button>
+            </div>
+          </div>
+          <div id="stage" class="stage">
+            <canvas id="canvas" aria-label="Screenshot preview. Drag over the image to cover a sensitive area." hidden></canvas>
+            <p id="stage-empty">This trace has no supported screenshots.</p>
+          </div>
+          <div id="frame-controls" class="frame-controls" hidden>
+            <p>Drag on the image to draw an opaque mask.</p>
+            <button id="approve" class="button secondary" aria-pressed="false">Keep this frame</button>
+          </div>
+        </section>
+        <aside class="export-panel">
+          <h2>Export review</h2>
+          <p id="trace-name" class="filename"></p>
+          <dl class="counts">
+            <div><dt>Action steps</dt><dd id="action-count"></dd></div>
+            <div><dt>Frames to keep</dt><dd id="keep-count"></dd></div>
+            <div><dt>Frames to omit</dt><dd id="omit-count"></dd></div>
+          </dl>
+          <label class="diagnostic-toggle"><input id="allow-text" type="checkbox" /> Include diagnostic text</label>
+          <div id="diagnostic-fields" hidden>
+            <label for="secrets">Exact text to mask</label>
+            <textarea id="secrets" rows="3" maxlength="26000" placeholder="One value per line" autocomplete="off" spellcheck="false"></textarea>
+            <p class="hint">Typical email addresses and entered values are masked. Other private text may remain.</p>
+          </div>
+          <p class="scope">The default copy keeps standard action labels and the frames you approve. Network data, DOM snapshots, source files and other attachments are omitted.</p>
+          <button id="export" class="button primary">Download reviewed ZIP</button>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

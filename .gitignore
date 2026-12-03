@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.impeccable/
+.taste-skill/
+.runner-output/
+*-preview.png
+reviewed-trace.zip
