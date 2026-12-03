@@ -1,5 +1,6 @@
 node_modules/
 dist/
+release/
 .impeccable/
 .taste-skill/
 .runner-output/

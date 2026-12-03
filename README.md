@@ -30,4 +30,13 @@ Version 0.1 supports trace format 10 and was tested with both library traces and
 - After building, `npm run smoke` opens the standalone file, tests editing and export, then checks a captured Playwright Test failure in the official viewer. The smoke test uses Edge on Windows and Playwright's Chromium on other systems. On those systems, install it with `npx playwright install chromium`. The test uses local port 4181.
 - `npm run demo` regenerates the sample from synthetic data.
 
-GitHub Actions runs the checks and provides the static build and offline HTML as a workflow artifact. The app code is [MIT licensed](LICENSE). The build bundles the license texts for its runtime assets.
+## Release and deploy
+
+Run `npm run package` after building to create the offline HTML, a ZIP of the static site, and `SHA256SUMS.txt` under `release/`.
+
+The CI workflow runs the checks and uploads this package. The default branch supports two optional actions under **Actions → CI → Run workflow**:
+
+- **Deploy GitHub Pages** publishes the tested static build. Select GitHub Actions as the Pages source in the repository settings before running it.
+- **Create a draft release** verifies the package checksums and attaches the offline HTML and static ZIP to a draft for the version in `package.json`. GitHub targets the tested commit when the version tag is created. Review and publish the draft from the Releases page.
+
+The app code is [MIT licensed](LICENSE). The build bundles the license texts for its runtime assets.
